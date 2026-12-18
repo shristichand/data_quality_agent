@@ -1,0 +1,26 @@
+[project]
+name = "data-quality-agent"
+version = "0.1.0"
+description = "Beginner-friendly Python 3.12 AI agent project for querying PostgreSQL data quality metrics"
+readme = "README.md"
+authors = [
+    { name = "shristichand", email = "shristichand658@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.73.0",
+    "psycopg[binary]>=3.3.10",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+data-quality-agent = "data_quality_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
