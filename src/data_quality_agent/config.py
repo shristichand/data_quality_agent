@@ -31,6 +31,14 @@ class DatabaseConfig:
         return kwargs
 
 
+@dataclass(frozen=True)
+class OpenAIConfig:
+    """OpenAI API settings loaded from environment variables."""
+
+    api_key: str = field(repr=False)
+    model: str
+
+
 def load_database_config(load_env: bool = True) -> DatabaseConfig:
     """Load PostgreSQL settings from .env and process environment variables."""
     if load_env:
@@ -66,8 +74,27 @@ def load_database_config(load_env: bool = True) -> DatabaseConfig:
     )
 
 
-def get_openai_api_key() -> str | None:
+def load_openai_config(load_env: bool = True) -> OpenAIConfig:
+    """Load OpenAI API key and model name from .env and environment variables."""
+    if load_env:
+        load_dotenv()
+
+    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    model = os.getenv("OPENAI_MODEL", "").strip()
+
+    if not api_key:
+        raise ValueError("Missing required environment variable: OPENAI_API_KEY")
+    if not model:
+        raise ValueError(
+            "Missing required environment variable: OPENAI_MODEL (for example, gpt-4o-mini)"
+        )
+
+    return OpenAIConfig(api_key=api_key, model=model)
+
+
+def get_openai_api_key(load_env: bool = True) -> str | None:
     """Return OPENAI_API_KEY if configured, otherwise None."""
-    load_dotenv()
+    if load_env:
+        load_dotenv()
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
     return api_key or None
